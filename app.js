@@ -3,6 +3,7 @@ var W=1080,H=1350,c=document.getElementById('c'),x=c.getContext('2d');
 var NAVY='#034783',DEEP='#07131D',OR='#F59E1B',LIGHT='#EDEFEF',SKY='#4DA3FF',WH='#F7F8F8';
 var state={img:null,zoom:1,ox:0,oy:0};
 var logo=new Image();logo.onload=draw;logo.src='assets/techx_uganda.png';
+var partners=new Image();partners.onload=draw;partners.src='assets/partners.png';
 function rr(a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
 function stroke(color,w){x.strokeStyle=color;x.lineWidth=w;x.lineCap='round';x.lineJoin='round';}
 // chunky tech symbols
@@ -75,9 +76,14 @@ function draw(){
   var total=ws.reduce(function(a,b){return a+b;},0)+gap*(days.length-1),cx=W/2-total/2;
   days.forEach(function(d,i){rr(cx,1036,ws[i],56,28);x.fillStyle=OR;x.fill();x.fillStyle=DEEP;x.textAlign='center';x.textBaseline='middle';x.font='800 26px Montserrat';x.fillText(d,cx+ws[i]/2,1065);cx+=ws[i]+gap;});
  }
+ // partners (before hashtags)
+ if(partners.complete&&partners.naturalWidth){
+  var pw=780,ph=pw*partners.naturalHeight/partners.naturalWidth;
+  x.drawImage(partners,W/2-pw/2,1110,pw,ph);
+ }
  x.textBaseline='alphabetic';x.fillStyle='#fff';x.font='800 28px Montserrat';x.textAlign='center';
- x.fillText('#TechXUganda   #cstechx   #cssyp',W/2,1160);
- x.fillStyle='#9fb3c4';x.font='600 22px Montserrat';x.fillText('Hosted by the IEEE Computer Society SB Chapter, Makerere University',W/2,1204);
+ x.fillText('#TechXUganda   #cstechx   #cssyp',W/2,1265);
+ x.fillStyle='#9fb3c4';x.font='600 22px Montserrat';x.fillText('Hosted by the IEEE Computer Society SB Chapter, Makerere University',W/2,1308);
 }
 function ready(){draw();}
 if(document.fonts&&document.fonts.load){Promise.all(['600','700','800','900'].map(function(w){return document.fonts.load(w+' 40px Montserrat');})).then(ready,ready);}else ready();
