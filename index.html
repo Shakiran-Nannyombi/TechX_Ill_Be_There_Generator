@@ -12,32 +12,45 @@
 @font-face{font-family:'Montserrat';font-weight:900;src:url(assets/fonts/montserrat-latin-900-normal.woff2) format('woff2')}
 :root{--navy:#034783;--deep:#07131D;--orange:#F59E1B;--light:#EDEFEF}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Montserrat',Arial,sans-serif;background:var(--light);color:var(--deep)}
-header{background:var(--navy);color:#fff;padding:20px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-header img{height:34px}
-header h1{font-size:20px;margin:0;font-weight:800}
-main{max-width:1100px;margin:0 auto;padding:28px 20px 60px;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:32px}
-@media(max-width:860px){main{grid-template-columns:1fr}}
-.panel{background:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;background:var(--light);color:var(--deep);min-height:100dvh}
+header{background:var(--navy);color:#fff;padding:16px 20px;padding-top:max(16px,env(safe-area-inset-top));display:flex;align-items:center;gap:14px}
+header img{height:30px;flex-shrink:0}
+header h1{font-size:clamp(15px,4vw,20px);margin:0;font-weight:800;line-height:1.25}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px;padding-bottom:max(48px,env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+.panel{background:#fff;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:16px;box-shadow:0 8px 28px rgba(3,71,131,.08)}
 label{font-weight:700;font-size:15px;display:flex;flex-direction:column;gap:8px}
-input[type=text]{font:inherit;font-weight:600;padding:14px;border:2px solid #c9d1d6;border-radius:12px;font-size:16px}
+input[type=text]{font:inherit;font-weight:600;padding:14px;border:2px solid #c9d1d6;border-radius:12px;font-size:16px;width:100%;-webkit-appearance:none}
 input[type=text]:focus{outline:3px solid var(--orange);border-color:var(--navy)}
-input[type=file]{font:inherit;font-size:15px}
-input[type=range]{width:100%}
+input[type=file]{font:inherit;font-size:15px;max-width:100%}
+input[type=range]{width:100%;touch-action:pan-y}
 fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
 legend{font-weight:700;font-size:15px;margin-bottom:6px}
-.chk{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;min-height:44px}
-.chk input{width:22px;height:22px;accent-color:var(--navy)}
-button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:16px 18px;font-size:16px;cursor:pointer;min-height:48px}
+.chk{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;min-height:48px}
+.chk input{width:22px;height:22px;accent-color:var(--navy);flex-shrink:0}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:16px 18px;font-size:16px;cursor:pointer;min-height:52px;-webkit-tap-highlight-color:transparent}
 .primary{background:var(--orange);color:var(--deep)}
 .secondary{background:var(--navy);color:#fff}
 button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
 .note{font-size:13px;font-weight:600;color:#4a5560;line-height:1.5;margin:0}
-.preview{display:flex;flex-direction:column;align-items:center;gap:16px}
-canvas{width:100%;max-width:540px;height:auto;border-radius:20px;background:var(--deep);box-shadow:0 10px 40px rgba(7,19,29,.25);touch-action:none;cursor:grab}
-.actions{display:flex;gap:12px;flex-wrap:wrap;width:100%;max-width:540px}
-.actions button{flex:1;min-width:150px}
-.toast{min-height:22px;font-weight:700;color:var(--navy);font-size:14px}
+.preview{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
+canvas{width:100%;max-width:540px;height:auto;border-radius:20px;background:var(--navy);box-shadow:0 10px 40px rgba(3,71,131,.28);touch-action:none;cursor:grab;display:block}
+.actions{display:flex;gap:10px;flex-wrap:wrap;width:100%;max-width:540px}
+.actions button{flex:1 1 140px}
+.toast{min-height:22px;font-weight:700;color:var(--navy);font-size:14px;text-align:center}
+@media(max-width:860px){
+ main{grid-template-columns:1fr;gap:20px;padding:16px 14px 40px}
+ .preview{order:-1}
+ header{padding:14px 16px;gap:12px}
+ header img{height:26px}
+ .panel{padding:18px;border-radius:18px}
+ .actions button{flex:1 1 100%;min-width:0}
+ canvas{border-radius:16px;max-width:100%}
+}
+@media(max-width:420px){
+ header h1{font-size:15px}
+ .chk{font-size:14px}
+}
 </style>
 </head>
 <body>

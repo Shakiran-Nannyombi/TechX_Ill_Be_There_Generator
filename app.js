@@ -6,56 +6,51 @@ var logo=new Image();logo.onload=draw;logo.src='assets/techx_uganda.png';
 var partners=new Image();partners.onload=draw;partners.src='assets/partners.png';
 function rr(a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
 function background(){
- // deep navy base with a slightly richer corner wash
- var base=x.createLinearGradient(0,0,W,H);
- base.addColorStop(0,'#04528f');base.addColorStop(.45,NAVY);base.addColorStop(1,'#02365f');
- x.fillStyle=base;x.fillRect(0,0,W,H);
-
- // soft orange glow behind the photo area
- var glow=x.createRadialGradient(W/2,360,40,W/2,420,560);
- glow.addColorStop(0,'rgba(245,158,27,.22)');glow.addColorStop(.55,'rgba(245,158,27,.06)');glow.addColorStop(1,'rgba(3,71,131,0)');
- x.fillStyle=glow;x.fillRect(0,0,W,H);
-
- // brand sunburst rays (like your partner cards)
- x.save();x.translate(W/2,H/2);x.globalAlpha=.08;
- for(var i=0;i<36;i++){
-  var a=(Math.PI*2/36)*i;
-  x.rotate(a);
-  x.fillStyle=i%2?OR:'#ffffff';
-  x.beginPath();x.moveTo(0,0);x.lineTo(14,H);x.lineTo(-14,H);x.closePath();x.fill();
-  x.rotate(-a);
+ x.fillStyle=NAVY;x.fillRect(0,0,W,H);
+ // soft sunburst rays (brand texture)
+ x.save();x.translate(W/2,H*0.38);
+ for(var i=0;i<32;i++){
+  var a=(i/32)*Math.PI*2,len=i%2?880:700;
+  x.beginPath();x.moveTo(Math.cos(a)*40,Math.sin(a)*40);x.lineTo(Math.cos(a)*len,Math.sin(a)*len);
+  x.strokeStyle=i%3===0?'rgba(245,158,27,.12)':'rgba(255,255,255,.055)';
+  x.lineWidth=i%2?2.2:1.4;x.stroke();
  }
  x.restore();
-
- // delicate concentric rings
- x.save();x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=2;
- [180,280,400,540,720].forEach(function(r){x.beginPath();x.arc(W/2,390,r,0,Math.PI*2);x.stroke();});
- x.restore();
-
- // cute soft sparkles / dots
- var dots=[[90,90,5],[160,210,3],[980,120,4],[1010,280,3],[70,480,4],[1020,620,5],[120,980,3],[960,940,4],[180,1240,4],[900,1220,3],[540,70,3],[48,760,3],[1030,1080,3]];
- dots.forEach(function(d,i){
-  x.beginPath();x.fillStyle=i%3===0?'rgba(245,158,27,.55)':'rgba(255,255,255,.35)';
-  x.arc(d[0],d[1],d[2],0,Math.PI*2);x.fill();
+ // warm center glow
+ var g=x.createRadialGradient(W/2,380,40,W/2,480,680);
+ g.addColorStop(0,'rgba(245,158,27,.18)');g.addColorStop(.45,'rgba(77,163,255,.08)');g.addColorStop(1,'rgba(3,71,131,0)');
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+ // soft corner washes
+ var c1=x.createRadialGradient(0,0,0,0,0,420);c1.addColorStop(0,'rgba(77,163,255,.16)');c1.addColorStop(1,'rgba(3,71,131,0)');
+ x.fillStyle=c1;x.fillRect(0,0,520,520);
+ var c2=x.createRadialGradient(W,H,0,W,H,460);c2.addColorStop(0,'rgba(245,158,27,.14)');c2.addColorStop(1,'rgba(3,71,131,0)');
+ x.fillStyle=c2;x.fillRect(W-520,H-520,520,520);
+ // cute floating sparkles / orbs
+ var orbs=[[160,180,28,.14],[920,210,36,.12],[130,720,22,.1],[980,680,26,.11],[200,1180,18,.12],[880,1220,24,.1],[540,80,14,.16],[70,980,12,.14],[1010,980,14,.12]];
+ orbs.forEach(function(o,i){
+  var og=x.createRadialGradient(o[0],o[1],0,o[0],o[1],o[2]);
+  og.addColorStop(0,i%2?'rgba(245,158,27,'+o[3]+')':'rgba(255,255,255,'+o[3]+')');
+  og.addColorStop(1,'rgba(3,71,131,0)');
+  x.fillStyle=og;x.beginPath();x.arc(o[0],o[1],o[2],0,7);x.fill();
  });
-
- // tiny plus sparkles (subtle, not sticker-y)
- function spark(cx,cy,s,col){
-  x.strokeStyle=col;x.lineWidth=2.5;x.lineCap='round';
-  x.beginPath();x.moveTo(cx-s,cy);x.lineTo(cx+s,cy);x.moveTo(cx,cy-s);x.lineTo(cx,cy+s);x.stroke();
+ // soft speckles
+ x.fillStyle='rgba(255,255,255,.08)';
+ for(var s=0;s<70;s++){
+  var sx=(s*97+40)%W,sy=(s*173+60)%H,sr=1+(s%3);
+  x.beginPath();x.arc(sx,sy,sr,0,7);x.fill();
  }
- spark(210,140,10,'rgba(255,255,255,.28)');
- spark(870,200,8,'rgba(245,158,27,.4)');
- spark(140,1100,9,'rgba(255,255,255,.22)');
- spark(940,1120,8,'rgba(245,158,27,.35)');
-
- // soft vignette so content pops
- var vig=x.createRadialGradient(W/2,H/2,420,W/2,H/2,820);
- vig.addColorStop(0,'rgba(0,0,0,0)');vig.addColorStop(1,'rgba(2,30,55,.35)');
- x.fillStyle=vig;x.fillRect(0,0,W,H);
+ // thin inner frame
+ x.strokeStyle='rgba(255,255,255,.14)';x.lineWidth=3;
+ rr(28,28,W-56,H-56,36);x.stroke();
+ x.strokeStyle='rgba(245,158,27,.18)';x.lineWidth=1.5;
+ rr(40,40,W-80,H-80,30);x.stroke();
 }
 function photoBox(px,py,s){
- // clean white frame to match brand cards
+ // soft glow behind photo
+ var pg=x.createRadialGradient(px+s/2,py+s/2,s*0.2,px+s/2,py+s/2,s*0.85);
+ pg.addColorStop(0,'rgba(245,158,27,.28)');pg.addColorStop(1,'rgba(3,71,131,0)');
+ x.fillStyle=pg;x.beginPath();x.arc(px+s/2,py+s/2,s*0.85,0,7);x.fill();
+ // clean white frame
  x.save();rr(px-12,py-12,s+24,s+24,56);x.fillStyle=WH;x.fill();x.restore();
  x.save();rr(px,py,s,s,46);x.clip();
  x.fillStyle=LIGHT;x.fillRect(px,py,s,s);
