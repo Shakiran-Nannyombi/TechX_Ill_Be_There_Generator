@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I'll Be There | TechX Uganda 2026</title>
+<meta name="description" content="Make your I'll be there card for TechX Uganda 2026, 10 to 12 December at Makerere University.">
+<style>
+@font-face{font-family:'Montserrat';font-weight:600;src:url(assets/fonts/montserrat-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:700;src:url(assets/fonts/montserrat-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:800;src:url(assets/fonts/montserrat-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:900;src:url(assets/fonts/montserrat-latin-900-normal.woff2) format('woff2')}
+:root{--navy:#034783;--deep:#07131D;--orange:#F59E1B;--light:#EDEFEF}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;background:var(--light);color:var(--deep)}
+header{background:var(--navy);color:#fff;padding:20px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header img{height:34px}
+header h1{font-size:20px;margin:0;font-weight:800}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 60px;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:32px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px}
+label{font-weight:700;font-size:15px;display:flex;flex-direction:column;gap:8px}
+input[type=text]{font:inherit;font-weight:600;padding:14px;border:2px solid #c9d1d6;border-radius:12px;font-size:16px}
+input[type=text]:focus{outline:3px solid var(--orange);border-color:var(--navy)}
+input[type=file]{font:inherit;font-size:15px}
+input[type=range]{width:100%}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+legend{font-weight:700;font-size:15px;margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--navy)}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:16px 18px;font-size:16px;cursor:pointer;min-height:48px}
+.primary{background:var(--orange);color:var(--deep)}
+.secondary{background:var(--navy);color:#fff}
+button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.note{font-size:13px;font-weight:600;color:#4a5560;line-height:1.5;margin:0}
+.preview{display:flex;flex-direction:column;align-items:center;gap:16px}
+canvas{width:100%;max-width:540px;height:auto;border-radius:20px;background:var(--deep);box-shadow:0 10px 40px rgba(7,19,29,.25);touch-action:none;cursor:grab}
+.actions{display:flex;gap:12px;flex-wrap:wrap;width:100%;max-width:540px}
+.actions button{flex:1;min-width:150px}
+.toast{min-height:22px;font-weight:700;color:var(--navy);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<img src="assets/cs_syp.png" alt="IEEE Computer Society SYP Activities">
+<h1>TechX Uganda 2026: I'll be there</h1>
+</header>
+<main>
+<section class="panel" aria-label="Your details">
+<label>Your name
+<input id="name" type="text" maxlength="28" placeholder="e.g. Shakiran Nannyombi" autocomplete="name">
+</label>
+<label>Your photo
+<input id="photo" type="file" accept="image/*">
+</label>
+<label>Zoom
+<input id="zoom" type="range" min="100" max="300" value="100">
+</label>
+<p class="note">Tip: drag the photo on the card to move it.</p>
+<fieldset>
+<legend>I will attend</legend>
+<label class="chk"><input type="checkbox" class="day" value="Tree Planting" checked> Thu 10 Dec: Tree Planting</label>
+<label class="chk"><input type="checkbox" class="day" value="Hackathon" checked> Fri 11 Dec: Hackathon</label>
+<label class="chk"><input type="checkbox" class="day" value="D-Day" checked> Sat 12 Dec: D-Day</label>
+</fieldset>
+<p class="note">Your photo stays on your device. Nothing is uploaded.</p>
+</section>
+<section class="preview" aria-label="Preview">
+<canvas id="c" width="1080" height="1350" role="img" aria-label="Your I'll be there card preview"></canvas>
+<div class="actions">
+<button class="primary" id="download">Download card</button>
+<button class="secondary" id="share">Share</button>
+<button class="secondary" id="copy">Copy caption</button>
+</div>
+<div class="toast" id="toast" aria-live="polite"></div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
