@@ -6,11 +6,53 @@ var logo=new Image();logo.onload=draw;logo.src='assets/techx_uganda.png';
 var partners=new Image();partners.onload=draw;partners.src='assets/partners.png';
 function rr(a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
 function background(){
- x.fillStyle=NAVY;x.fillRect(0,0,W,H);
- // soft brand glow, no stickers
- var g=x.createRadialGradient(W/2,420,80,W/2,520,720);
- g.addColorStop(0,'rgba(245,158,27,.12)');g.addColorStop(1,'rgba(3,71,131,0)');
- x.fillStyle=g;x.fillRect(0,0,W,H);
+ // deep navy base with a slightly richer corner wash
+ var base=x.createLinearGradient(0,0,W,H);
+ base.addColorStop(0,'#04528f');base.addColorStop(.45,NAVY);base.addColorStop(1,'#02365f');
+ x.fillStyle=base;x.fillRect(0,0,W,H);
+
+ // soft orange glow behind the photo area
+ var glow=x.createRadialGradient(W/2,360,40,W/2,420,560);
+ glow.addColorStop(0,'rgba(245,158,27,.22)');glow.addColorStop(.55,'rgba(245,158,27,.06)');glow.addColorStop(1,'rgba(3,71,131,0)');
+ x.fillStyle=glow;x.fillRect(0,0,W,H);
+
+ // brand sunburst rays (like your partner cards)
+ x.save();x.translate(W/2,H/2);x.globalAlpha=.08;
+ for(var i=0;i<36;i++){
+  var a=(Math.PI*2/36)*i;
+  x.rotate(a);
+  x.fillStyle=i%2?OR:'#ffffff';
+  x.beginPath();x.moveTo(0,0);x.lineTo(14,H);x.lineTo(-14,H);x.closePath();x.fill();
+  x.rotate(-a);
+ }
+ x.restore();
+
+ // delicate concentric rings
+ x.save();x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=2;
+ [180,280,400,540,720].forEach(function(r){x.beginPath();x.arc(W/2,390,r,0,Math.PI*2);x.stroke();});
+ x.restore();
+
+ // cute soft sparkles / dots
+ var dots=[[90,90,5],[160,210,3],[980,120,4],[1010,280,3],[70,480,4],[1020,620,5],[120,980,3],[960,940,4],[180,1240,4],[900,1220,3],[540,70,3],[48,760,3],[1030,1080,3]];
+ dots.forEach(function(d,i){
+  x.beginPath();x.fillStyle=i%3===0?'rgba(245,158,27,.55)':'rgba(255,255,255,.35)';
+  x.arc(d[0],d[1],d[2],0,Math.PI*2);x.fill();
+ });
+
+ // tiny plus sparkles (subtle, not sticker-y)
+ function spark(cx,cy,s,col){
+  x.strokeStyle=col;x.lineWidth=2.5;x.lineCap='round';
+  x.beginPath();x.moveTo(cx-s,cy);x.lineTo(cx+s,cy);x.moveTo(cx,cy-s);x.lineTo(cx,cy+s);x.stroke();
+ }
+ spark(210,140,10,'rgba(255,255,255,.28)');
+ spark(870,200,8,'rgba(245,158,27,.4)');
+ spark(140,1100,9,'rgba(255,255,255,.22)');
+ spark(940,1120,8,'rgba(245,158,27,.35)');
+
+ // soft vignette so content pops
+ var vig=x.createRadialGradient(W/2,H/2,420,W/2,H/2,820);
+ vig.addColorStop(0,'rgba(0,0,0,0)');vig.addColorStop(1,'rgba(2,30,55,.35)');
+ x.fillStyle=vig;x.fillRect(0,0,W,H);
 }
 function photoBox(px,py,s){
  // clean white frame to match brand cards
