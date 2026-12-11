@@ -199,25 +199,23 @@ document.getElementById('photo').addEventListener('change',function(e){
  loadPhoto(f);
 });
 
-// Touch-safe drag: only capture while moving the photo
+// Drag to reposition — desktop/mouse only so phones can scroll normally
 var drag=null;
+function finePointer(){return window.matchMedia('(pointer:fine)').matches;}
 function pt(e){
  var r=c.getBoundingClientRect();
- var clientX=e.clientX,clientY=e.clientY;
- if((clientX==null||clientY==null)&&e.touches&&e.touches[0]){clientX=e.touches[0].clientX;clientY=e.touches[0].clientY;}
- return{x:(clientX-r.left)*W/r.width,y:(clientY-r.top)*H/r.height};
+ return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};
 }
 c.addEventListener('pointerdown',function(e){
- if(!state.img)return;
+ if(!state.img||!finePointer()||e.pointerType==='touch')return;
  drag=pt(e);
  try{c.setPointerCapture(e.pointerId);}catch(err){}
  c.style.cursor='grabbing';
 });
 c.addEventListener('pointermove',function(e){
  if(!drag||!state.img)return;
- e.preventDefault();
  var p=pt(e);state.ox+=p.x-drag.x;state.oy+=p.y-drag.y;drag=p;draw();
-},{passive:false});
+});
 function endDrag(){drag=null;c.style.cursor='grab';}
 c.addEventListener('pointerup',endDrag);
 c.addEventListener('pointercancel',endDrag);

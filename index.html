@@ -14,8 +14,8 @@
 @font-face{font-family:'Montserrat';font-weight:900;src:url(assets/fonts/montserrat-latin-900-normal.woff2) format('woff2')}
 :root{--navy:#034783;--deep:#07131D;--orange:#F59E1B;--light:#EDEFEF}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:'Montserrat',Arial,sans-serif;background:var(--light);color:var(--deep);min-height:100dvh}
+html{-webkit-text-size-adjust:100%;background:var(--light);overscroll-behavior-y:none}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;background:var(--light);color:var(--deep);min-height:100%;overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}
 header{background:var(--navy);color:#fff;padding:16px 20px;padding-top:max(16px,env(safe-area-inset-top));display:flex;align-items:center;gap:14px}
 header img{height:30px;flex-shrink:0}
 header h1{font-size:clamp(15px,4vw,20px);margin:0;font-weight:800;line-height:1.25}
@@ -40,12 +40,15 @@ button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
 .note{font-size:13px;font-weight:600;color:#4a5560;line-height:1.5;margin:0}
 .preview{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
 .canvas-wrap{width:100%;max-width:540px;position:relative}
-canvas{width:100%;height:auto;border-radius:20px;background:var(--navy);box-shadow:0 10px 40px rgba(3,71,131,.28);touch-action:none;cursor:grab;display:block;max-width:100%}
+canvas{width:100%;height:auto;border-radius:20px;background:var(--navy);box-shadow:0 10px 40px rgba(3,71,131,.28);touch-action:pan-y;cursor:grab;display:block;max-width:100%}
 .actions{display:flex;gap:10px;flex-wrap:wrap;width:100%;max-width:540px}
 .actions button{flex:1 1 140px}
 .toast{min-height:22px;font-weight:700;color:var(--navy);font-size:14px;text-align:center;padding:0 8px}
+@media(pointer:fine){
+ canvas{touch-action:none}
+}
 @media(max-width:860px){
- main{grid-template-columns:1fr;gap:16px;padding:14px 12px 40px;padding-bottom:max(40px,env(safe-area-inset-bottom))}
+ main{grid-template-columns:1fr;gap:16px;padding:14px 12px 48px}
  header{padding:12px 14px;gap:10px}
  header img{height:24px}
  .panel{padding:16px;border-radius:16px;gap:14px}
@@ -54,6 +57,7 @@ canvas{width:100%;height:auto;border-radius:20px;background:var(--navy);box-shad
  .actions #copy{flex:1 1 100%}
  canvas{border-radius:14px}
  .canvas-wrap{max-width:100%}
+ .note.drag-tip{display:none}
 }
 @media(max-width:420px){
  header h1{font-size:14px}
@@ -80,7 +84,7 @@ canvas{width:100%;height:auto;border-radius:20px;background:var(--navy);box-shad
 <label>Zoom
 <input id="zoom" type="range" min="100" max="300" value="100">
 </label>
-<p class="note">Tip: drag the photo on the card to move it.</p>
+<p class="note drag-tip">Tip: drag the photo on the card to move it.</p>
 <fieldset>
 <legend>I will attend</legend>
 <label class="chk"><input type="checkbox" class="day" value="Hackathon" checked> Fri 11 Dec: Hackathon</label>
