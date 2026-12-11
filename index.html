@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#034783">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>I'll Be There | TechX Uganda 2026</title>
 <meta name="description" content="Make your I'll be there card for TechX Uganda 2026, 10 to 12 December at Makerere University.">
 <style>
@@ -22,33 +24,39 @@ main{max-width:1100px;margin:0 auto;padding:24px 16px 48px;padding-bottom:max(48
 label{font-weight:700;font-size:15px;display:flex;flex-direction:column;gap:8px}
 input[type=text]{font:inherit;font-weight:600;padding:14px;border:2px solid #c9d1d6;border-radius:12px;font-size:16px;width:100%;-webkit-appearance:none}
 input[type=text]:focus{outline:3px solid var(--orange);border-color:var(--navy)}
-input[type=file]{font:inherit;font-size:15px;max-width:100%}
-input[type=range]{width:100%;touch-action:pan-y}
+input[type=range]{width:100%;touch-action:pan-y;height:28px}
+.file-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 16px;border-radius:14px;background:var(--navy);color:#fff;font-weight:800;font-size:16px;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:center}
+.file-btn input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0,0,0,0)}
+.file-name{font-size:13px;font-weight:600;color:#4a5560;margin:0}
 fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
 legend{font-weight:700;font-size:15px;margin-bottom:6px}
 .chk{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;min-height:48px}
 .chk input{width:22px;height:22px;accent-color:var(--navy);flex-shrink:0}
 button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:16px 18px;font-size:16px;cursor:pointer;min-height:52px;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.55;cursor:wait}
 .primary{background:var(--orange);color:var(--deep)}
 .secondary{background:var(--navy);color:#fff}
 button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
 .note{font-size:13px;font-weight:600;color:#4a5560;line-height:1.5;margin:0}
 .preview{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
-canvas{width:100%;max-width:540px;height:auto;border-radius:20px;background:var(--navy);box-shadow:0 10px 40px rgba(3,71,131,.28);touch-action:none;cursor:grab;display:block}
+.canvas-wrap{width:100%;max-width:540px;position:relative}
+canvas{width:100%;height:auto;border-radius:20px;background:var(--navy);box-shadow:0 10px 40px rgba(3,71,131,.28);touch-action:none;cursor:grab;display:block;max-width:100%}
 .actions{display:flex;gap:10px;flex-wrap:wrap;width:100%;max-width:540px}
 .actions button{flex:1 1 140px}
-.toast{min-height:22px;font-weight:700;color:var(--navy);font-size:14px;text-align:center}
+.toast{min-height:22px;font-weight:700;color:var(--navy);font-size:14px;text-align:center;padding:0 8px}
 @media(max-width:860px){
- main{grid-template-columns:1fr;gap:20px;padding:16px 14px 40px}
- .preview{order:-1}
- header{padding:14px 16px;gap:12px}
- header img{height:26px}
- .panel{padding:18px;border-radius:18px}
- .actions button{flex:1 1 100%;min-width:0}
- canvas{border-radius:16px;max-width:100%}
+ main{grid-template-columns:1fr;gap:16px;padding:14px 12px 40px;padding-bottom:max(40px,env(safe-area-inset-bottom))}
+ header{padding:12px 14px;gap:10px}
+ header img{height:24px}
+ .panel{padding:16px;border-radius:16px;gap:14px}
+ .actions{max-width:100%}
+ .actions button{flex:1 1 calc(50% - 6px);min-width:0}
+ .actions #copy{flex:1 1 100%}
+ canvas{border-radius:14px}
+ .canvas-wrap{max-width:100%}
 }
 @media(max-width:420px){
- header h1{font-size:15px}
+ header h1{font-size:14px}
  .chk{font-size:14px}
 }
 </style>
@@ -61,11 +69,14 @@ canvas{width:100%;max-width:540px;height:auto;border-radius:20px;background:var(
 <main>
 <section class="panel" aria-label="Your details">
 <label>Your name
-<input id="name" type="text" maxlength="28" placeholder="e.g. Shakiran Nannyombi" autocomplete="name">
+<input id="name" type="text" maxlength="28" placeholder="e.g. Shakiran Nannyombi" autocomplete="name" enterkeyhint="done">
 </label>
-<label>Your photo
-<input id="photo" type="file" accept="image/*">
+<div>
+<label class="file-btn" for="photo">Choose photo
+<input id="photo" type="file" accept="image/*,image/heic,image/heif">
 </label>
+<p class="file-name" id="photo-name">Camera roll or take a selfie</p>
+</div>
 <label>Zoom
 <input id="zoom" type="range" min="100" max="300" value="100">
 </label>
@@ -78,11 +89,13 @@ canvas{width:100%;max-width:540px;height:auto;border-radius:20px;background:var(
 <p class="note">Your photo stays on your device. Nothing is uploaded.</p>
 </section>
 <section class="preview" aria-label="Preview">
+<div class="canvas-wrap">
 <canvas id="c" width="1080" height="1350" role="img" aria-label="Your I'll be there card preview"></canvas>
+</div>
 <div class="actions">
-<button class="primary" id="download">Download card</button>
-<button class="secondary" id="share">Share</button>
-<button class="secondary" id="copy">Copy caption</button>
+<button class="primary" id="share" type="button">Share card</button>
+<button class="secondary" id="download" type="button">Download</button>
+<button class="secondary" id="copy" type="button">Copy caption</button>
 </div>
 <div class="toast" id="toast" aria-live="polite"></div>
 </section>
